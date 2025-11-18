@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        th,
+        td {
+            border: 2px, solid, ;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Student Data</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Marks</th>
+            <th>Attendance</th>
+            <th>Year</th>
+            <th>City</th>
+            <th>Mentor</th>
+            <th>Fees paid</th>
+        </tr>
+        <tr>
+            {% for i in data %}
+            <td>{{i.name}}</td>
+            <td>{{i.department}}</td>
+            <td>{{i.marks}}</td>
+            <td>{{i.attendance}}</td>
+            <td>{{i.year}}</td>
+            <td>{{i.city}}</td>
+            <td>{{i.mentor}}</td>
+            <td>{{i.fees_paid}}</td>
+
+        </tr>
+        {% endfor %}
+
+
+    </table>
+    <h1>Student Department</h1>
+    {% for j in dep %}
+    <li> {{j.name}} {{j.department}}</li>
+    {% endfor %}
+
+    <h1>Student Mark</h1>
+    {% for j in mark %}
+    <li> {{j.name}} {{j.marks}}</li>
+    {% endfor %}
+
+    <h1>Student Attendance</h1>
+    {% for j in attens %}
+    <li> {{j.name}} {{j.attendance}}</li>
+    {% endfor %}
+
+
+    <h1>Student Department</h1>
+    {% for j in data %}
+    <li> {{j.department}}</li>
+    {% endfor %}
+    <h1>Student City</h1>
+    {{city}}
+
+    <h1>Student Year</h1>
+    {{year}}
+</body>
+
+</html>

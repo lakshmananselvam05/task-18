@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Dashboard</h1>
+    <form action="" method="get">
+        <input type="text" name="search">
+        <button>Search</button>
+
+    </form>
+
+    <h2>Avaiable Book</h2>
+
+    {% for book in available_books %}
+    <li>{{book.title}} by {{book.author}}</li>
+    {% endfor %}
+
+    <h2>Book ordered by price</h2>
+    {% for book in ordered_book %}
+    <li>{{book.title}} - {{book.price}}</li>
+    {% endfor %}
+
+</body>
+
+</html>
