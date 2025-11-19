@@ -1,6 +1,4 @@
 from django.shortcuts import render,HttpResponse,redirect
-
-from mypro.myapp import froms
 from .models import *
 from .froms import* 
 from django.db.models import F, Q ,Count ,Max, Avg
@@ -29,50 +27,55 @@ def student_detilas(request):
 
     return render(request,'student.html',{'data':data,'dep':dep,'mark':mark,'attens':attens,'dp':dep,'city':c,'year':stu})
 #---------------------------------------------------------------------------------------------------------------------------------->
-
-def book_detilas(request):
-    form=bookform()
-    data=Book.objects.all()
-    if request.method=="POST":
-        form=bookform(request.POST)
+def book_data(request):
+    form = bookform()
+    data = Book.objects.all()
+    if request.method =="POST":
+        form = bookform(request.POST)
         if form.is_valid():
             form.save()
         else:
-            return HttpResponse('error')
-    return render(request,'book.html',{'form':form,'data':data})
+            return HttpResponse("Error")
+    return render(request,"book.html",{"data":data,"form":form}) 
 
-def book_edit(request,bo_id):
-    pro=Book.objects.get(id=bo_id)
-    form=bookform(instance=pro)  
+def book_edit(request,book_id):
+    data = Book.objects.get(id=book_id)
+    form = bookform(instance=data)
     if request.method == "POST":
-        form =bookform(instance=pro, data=request.POST)  
+        form = bookform(instance=data,data=request.POST)
         if form.is_valid():
             form.save()
-            return redirect("book")
-    return render(request,"book_edit.html",{"form":form})
+            return redirect("bok_create")
+        else:
+            return HttpResponse("Error")
+        
+    return render(request,"edit_book.html",{"form":form})
 
-def prodcut_delete(request,bo_id):
-    pro=Book.objects.get(id=bo_id)
-    print(pro)
-    pro.delete()
-    return redirect('book')
-def book_dashbord(request):
-    serach=request.GET.get('search')
-    books= Book.objects.all()
+def book_delete(request,book_id):
+    data = Book.objects.get(id=book_id)
+    data.delete()
+    return redirect("bok_create")
 
-    if serach:
-        books=books.filter(author_icontains=serach)   
-
-    context ={
-        'avilable_book':Book.objects.filter(is_available=True),
-        'ordered_book':Book.objects.order_by('-price'),
-        'category_count':Book.objects.values('category').annotate(total=Count('id')),
-        'avg_price':Book.objects.aaggregate(Avg('price')),
-        'total_book':Book.objects.count(),
-        'letest_book':Book.objects.order_by('-published_data')[:5],
-        'books':books
-    }   
-    return render(request,'dashbored.html',context)  
+def dashboard(request):
+        query = request.GET.get("q", "")
+        search_result = Book.objects.filter(author__icontains=query)
+        available_books = Book.objects.filter(is_available=True)
+        ordered_books = Book.objects.order_by("-price")
+        category_count = Book.objects.values("category").annotate(total=Count("id"))
+        avg_price = Book.objects.aggregate(Avg("price"))["price__avg"]
+        total_books = Book.objects.count()
+        latest_books = Book.objects.order_by("-published_date")[:5]
+        context = {
+            "search_result": search_result,
+            "available_books": available_books,
+            "ordered_books": ordered_books,
+            "category_count": category_count,
+            "avg_price": avg_price,
+            "total_books": total_books,
+            "latest_books": latest_books,
+            "query": query
+        }
+        return render(request, "dashboard.html", context)
 
 
     

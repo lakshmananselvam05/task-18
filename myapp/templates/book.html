@@ -9,38 +9,18 @@
     <form action="" method="post">
         {% csrf_token %}
         {{form.as_table}}
-        <button>search</button>
-     </form>
-     <a href="{% url 'add_book' %}">Add new book</a>
-    <h1>Book Data</h1>
-    <table>
-        <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>category</th>
-            <th>Price</th>
-            <th>published_date</th>
-            <th>is_available</th>
-            
-        </tr>
+        <button>ADD</button>
+    </form>
         {% for i in data %}
-        <tr>
-            <td>{{i.title}}</td>
-            <td>{{i.author}}</td>
-            <td>{{i.category}}</td>
-            <td>{{i.price}}</td>
-            <td>{{i.published_date}}</td>
-            <td>{{i.is_available}}</td>
-            <td>
-                <a href="{% url ''edit_book' bo.id %}">Edit</a>
-                 <a href="{% url 'delete_book' bo.id %}">Delete</a>
-            </td>
-           
-        </tr>
-        {% endfor %}
-        
-    </table>
-
-    <a href="{% url 'dashbored'  %}">GO to Dshborde</a>
+    <hr>
+    <li> Book_Title: {{i.title}} </li>
+    <li> Author_Name: {{i.author}} </li>
+    <li> Category: {{i.category}} </li>
+    <li> Price: {{i.price}} </li>
+    <li> published_date: {{i.published_date}} </li>
+    <li> is_available: {{i.is_available}} </li>
+    <li> <a href="{% url 'bok_edit' i.id %}">Edit</a> <a href="{% url 'bok_del' i.id %}">Delete</a> <a href="{% url 'dashboard' %}">Go to Dashboard</a> </li>
+    <hr>
+    {% endfor %}
 </body>
-</html>
+</html> 
